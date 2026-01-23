@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For My Special Friend 💖</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<!-- AOS -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  scroll-behavior: smooth;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg, #ffdde1, #ee9ca7);
+  color: #fff;
+}
+
+section {
+  min-height: 100vh;
+  padding: 80px 10%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  flex-direction: column;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 1.3rem;
+  max-width: 600px;
+  line-height: 1.8;
+}
+
+.scroll {
+  margin-top: 50px;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.glow {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 50px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.quote {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  line-height: 1.6;
+}
+
+.gallery {
+  gap: 30px;
+  flex-wrap: wrap;
+  display: flex;
+  justify-content: center;
+}
+
+.gallery img {
+  width: 280px;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+  transition: transform 0.5s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.07);
+}
+
+.final h2 {
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+}
+
+.final p {
+  max-width: 700px;
+  font-size: 1.2rem;
+  line-height: 1.9;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  background: rgba(0,0,0,0.2);
+  font-size: 0.9rem;
+}
+
+.music-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(255,255,255,0.25);
+  border: none;
+  padding: 12px 20px;
+  border-radius: 30px;
+  color: white;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  font-size: 0.95rem;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mp3">
+</audio>
+
+<button class="music-btn" id="musicBtn">🎵 Play Music</button>
+
+<!-- HERO -->
+<section class="hero">
+  <h1 data-aos="fade-down">Hey, You 🌸</h1>
+  <p data-aos="fade-up">
+    I didn’t make this to be impressive.<br>
+    I made it because some people deserve something a little special.
+  </p>
+  <div class="scroll">⬇ Scroll slowly</div>
+</section>
+
+<!-- MESSAGE -->
+<section>
+  <div class="glow" data-aos="zoom-in">
+    <p class="quote">
+      “Some people feel like sunshine on quiet days.<br>
+      You’re one of those people.”
+    </p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section>
+  <div class="gallery" data-aos="fade-up">
+    <img src="IMG_20260122_233639.jpg.jpeg" />
+    <img src="Screenshot_2026_0123_130530.png" />
+    <img src="IMG_20260123_131413.png (2).jpeg" />
+  </div>
+</section>
+
+<!-- WORDS -->
+<section>
+  <div class="glow" data-aos="fade-right">
+    <p class="quote">
+      “I don’t know where life takes us,<br>
+      but I know conversations feel lighter when you’re in them.”
+    </p>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <h2 data-aos="fade-up">Just So You Know 💕</h2>
+  <p data-aos="fade-up" data-aos-delay="200">
+    You matter more than you realize.<br>
+    And being a part of your world — even as a friend —
+    feels genuinely special.
+  </p>
+</section>
+
+<footer>
+  Made By Sambhu.. ✨
+</footer>
+
+<!-- LIBRARIES -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+
+<script>
+AOS.init({ duration: 1200, once: true });
+
+// Smooth scroll
+const lenis = new Lenis({ smooth: true });
+function raf(time) {
+  lenis.raf(time);
+  requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
+
+// GSAP intro
+gsap.from(".hero h1", { opacity: 0, y: -50, duration: 1 });
+gsap.from(".hero p", { opacity: 0, y: 50, duration: 1, delay: 0.3 });
+
+// MUSIC CONTROL (FIXED)
+const music = document.getElementById("bgMusic");
+const btn = document.getElementById("musicBtn");
+
+music.volume = 0.4;
+
+btn.onclick = () => {
+  if (music.paused) {
+    music.play();
+    btn.textContent = "⏸ Pause Music";
+  } else {
+    music.pause();
+    btn.textContent = "🎵 Play Music";
+  }
+};
+</script>
+
+</body>
+</html>
