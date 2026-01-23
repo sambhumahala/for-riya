@@ -125,13 +125,11 @@ footer {
 </head>
 
 <body>
-
-<!-- MUSIC -->
-<audio id="bgMusic" loop>
-  <source src="song.mp3" type="audio/mp3">
+<audio id="bg-music" loop autoplay muted>
+  <source src="song.mp3" type="audio/mpeg">
 </audio>
+<button class="music-btn" id="musicToggle">🎵 Play Music</button>
 
-<button class="music-btn" id="musicBtn">🎵 Play Music</button>
 
 <!-- HERO -->
 <section class="hero">
@@ -192,6 +190,31 @@ footer {
 <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
 
 <script>
+const music = document.getElementById("bg-music");
+const btn = document.getElementById("musicToggle");
+
+// Unmute & play on first user interaction
+document.addEventListener("click", () => {
+  if (music.muted) {
+    music.muted = false;
+    music.play();
+    btn.textContent = "⏸ Pause Music";
+  }
+}, { once: true });
+
+// Toggle play/pause
+btn.addEventListener("click", (e) => {
+  e.stopPropagation();
+
+  if (music.paused) {
+    music.play();
+    btn.textContent = "⏸ Pause Music";
+  } else {
+    music.pause();
+    btn.textContent = "🎵 Play Music";
+  }
+});
+
 AOS.init({ duration: 1200, once: true });
 
 // Smooth scroll
@@ -206,21 +229,8 @@ requestAnimationFrame(raf);
 gsap.from(".hero h1", { opacity: 0, y: -50, duration: 1 });
 gsap.from(".hero p", { opacity: 0, y: 50, duration: 1, delay: 0.3 });
 
-// MUSIC CONTROL (FIXED)
-const music = document.getElementById("bgMusic");
-const btn = document.getElementById("musicBtn");
 
-music.volume = 0.4;
 
-btn.onclick = () => {
-  if (music.paused) {
-    music.play();
-    btn.textContent = "⏸ Pause Music";
-  } else {
-    music.pause();
-    btn.textContent = "🎵 Play Music";
-  }
-};
 </script>
 
 </body>
